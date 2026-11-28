@@ -1,0 +1,23 @@
+diff --git a/server/index.mjs b/server/index.mjs
+index 1174f88..810428c 100755
+--- a/server/index.mjs
++++ b/server/index.mjs
+@@ -273,11 +273,17 @@ if (crtFile && keyFile) {
+   app.listen(80)
+ } else {
+   const PORT = process.env.PORT ?? 8080
+-  server = app.listen(PORT, () => console.log(`HTTP on port ${PORT}`))
++  const localPreview = process.env.LEAN4CATS_LOCAL_PREVIEW === '1'
++  const host = localPreview ? '127.0.0.1' : undefined
++  server = app.listen(PORT, host, () => console.log(`HTTP on port ${PORT}`))
+ }
+ 
+ const wss = new WebSocketServer({
+   server,
++  ...(process.env.LEAN4CATS_LOCAL_PREVIEW === '1' && {
++    verifyClient: ({ origin }) =>
++      origin === `http://127.0.0.1:${process.env.PORT ?? 8080}`,
++  }),
+   perMessageDeflate: {
+     // Only compress large messages (e.g. the full-environment completion
+     // dumps). `threshold` is only honored when context takeover is disabled

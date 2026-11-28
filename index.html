@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>lean4cats — Lean 4 с нуля на котиках</title>
+<link rel="icon" href="assets/lemma-ponchik.png" type="image/png">
+<link rel="stylesheet" href="style.css"><script type="module" src="course.js"></script>
+</head>
+<body>
+<header><strong>lean4cats</strong><span>Практикум по Lean 4</span><span id="course-progress">0 / 69</span></header>
+<main>
+<section class="intro"><div><h1>Lean 4 с нуля <em>на котиках</em></h1><p>Осваивай язык и доказательства с нуля. Определения теории категорий вводятся по мере надобности.</p><p class="mission">Лемма и Пончик доставляют посылку и восстанавливают Атлас ночного маршрута. Каждый урок — новая страница, правило или проверка.</p><a id="continue-lesson" hidden>Продолжить путешествие</a></div><img class="cat-logo" src="assets/lemma-ponchik.png" width="480" height="320" alt="Тёмная Лемма и светлый Пончик с рыжими полосами"></section>
+<nav id="chapters" aria-label="Разделы курса"></nav>
+<p id="chapter-description"></p>
+<section class="journey" aria-labelledby="journey-title">
+<div class="journey-heading"><h2 id="journey-title">Дневник Леммы</h2><p id="journey-mission"></p></div>
+<dl><div><dt>Место</dt><dd id="act-place"></dd></div><div><dt>Артефакт</dt><dd id="act-artifact"></dd></div><div><dt>Цель главы</dt><dd id="act-milestone"></dd></div></dl>
+<div class="progress-track" role="progressbar" aria-label="Прогресс курса" aria-valuemin="0" aria-valuemax="69" aria-valuenow="0"><span id="progress-bar"></span></div>
+</section>
+<nav id="lessons" aria-label="Уроки раздела"></nav>
+<div class="workspace">
+<article>
+<h2 id="title"></h2>
+<p class="source" hidden><a id="prerequisite"></a></p>
+<section class="story"><h3>Сюжет</h3><div id="story"></div></section>
+<pre class="diagram" id="diagram"></pre>
+<section><h3>Теория категорий</h3><div id="category"></div></section>
+<section><h3>Разбираем Lean</h3><div id="explanation"></div></section>
+<h3>Задание</h3><p id="exercise"></p>
+<details><summary>Подсказка</summary><p id="hint"></p></details>
+<details><summary>Решение</summary><pre id="solution"></pre><p id="solution-explanation"></p></details>
+<p class="source"><a id="reading">Глава Милевского</a></p>
+<p class="source" hidden><a id="project-files">Открыть файлы практикума</a></p>
+<div class="lesson-actions"><button id="complete-lesson" type="button">Отметить урок пройденным</button><a id="next-lesson">Следующий урок</a></div>
+<section id="epilogue" hidden><h3>Атлас восстановлен</h3><p id="epilogue-text"></p><a href="#functions">Вернуться к первому уроку</a></section>
+</article>
+<section class="editor" aria-labelledby="editor-title">
+<div class="toolbar"><h2 id="editor-title">Редактор Lean</h2><a id="external" target="_blank" rel="noopener">Открыть отдельно</a><a id="public-editor" target="_blank" rel="noopener" hidden>Публичный Lean Web</a></div>
+<iframe id="lean" title="Редактор Lean и окно целей" referrerpolicy="no-referrer"></iframe>
+<p class="editor-help">Следуй заданию слева. Поставь курсор на строку с <code>#eval</code>, <code>#check</code> или тактикой, чтобы увидеть результат или цель в панели Lean. При смене урока редактор загружает новую заготовку.</p>
+</section>
+</div>
+<details class="course-map">
+<summary>Карта курса</summary>
+<h3>Маршрут Леммы и Пончика</h3>
+<ol id="journey-map" class="journey-map"></ol>
+<h3>Книга Милевского</h3>
+<ol id="book-map"></ol>
+<h3>Лекции Милевского</h3>
+<details><summary>Часть I</summary>
+<p><a href="https://www.youtube.com/playlist?list=PLbgaMIhjbmEnaH_LTkxLI7FMa2HsnawM_">Плейлист части I</a></p>
+<ul id="lecture-part-1"></ul></details>
+<details><summary>Часть II</summary>
+<p><a href="https://www.youtube.com/playlist?list=PLbgaMIhjbmElia1eCEZNvsVscFef9m0dm">Плейлист части II</a></p>
+<ul id="lecture-part-2"></ul></details>
+<details><summary>Часть III</summary>
+<p><a href="https://www.youtube.com/playlist?list=PLbgaMIhjbmEn64WVX4B08B4h2rOtueWIL">Плейлист части III</a></p>
+<ul id="lecture-part-3"></ul></details>
+</details>
+</main>
+</body>
+</html>

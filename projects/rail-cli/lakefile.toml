@@ -1,0 +1,14 @@
+name = "NightRail"
+defaultTargets = ["night-rail"]
+testDriver = "railTests"
+
+[[lean_lib]]
+name = "NightRail"
+
+[[lean_exe]]
+name = "night-rail"
+root = "Main"
+
+[[lean_exe]]
+name = "railTests"
+root = "Tests"
