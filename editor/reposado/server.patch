@@ -24,7 +24,20 @@
    perMessageDeflate: {
      // Only compress large messages (e.g. the full-environment completion
      // dumps). `threshold` is only honored when context takeover is disabled
-@@ -485,6 +496,16 @@
+@@ -309,10 +320,8 @@
+         cwd: __dirname,
+       })
+     } else {
+-      console.error(
+-        'Bubblewrap is not available! You can set `NO_BWRAP=true` to start the processes without container.',
+-      )
+-      return 300
++      console.error('Bubblewrap is not available; Lean worker refused.')
++      return null
+     }
+   }
+
+@@ -485,6 +494,16 @@
      console.error(`[Lean4web]: websocket error on ${req.url}: ${err}`)
    })
 
@@ -41,3 +54,12 @@
    const urlRegEx = /^\/websocket\/([\w.-]+)$/
    const reRes = urlRegEx.exec(req.url)
    if (!reRes) {
+@@ -604,8 +623,6 @@
+ })
+
+ function hasWorkingBwrap() {
+-  const which = cp.spawnSync('which', ['bwrap'], { stdio: 'ignore' })
+-  if (which.status !== 0) return false
+   const test = cp.spawnSync('bwrap', ['--version'], { stdio: 'ignore' })
+   return test.status === 0
+ }
