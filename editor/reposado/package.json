@@ -1,0 +1,14 @@
+{
+  "private": true,
+  "type": "module",
+  "dependencies": {
+    "cross-env": "10.1.0",
+    "express": "5.1.0",
+    "ip-anonymize": "0.1.0",
+    "memfs": "4.51.1",
+    "nocache": "4.0.0",
+    "ws": "8.21.0",
+    "zod": "4.6.7",
+    "vscode-ws-jsonrpc": "3.5.0"
+  }
+}

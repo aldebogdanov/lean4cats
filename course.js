@@ -596,12 +596,14 @@ function showLesson() {
   const snippet = "#code=" + encodeURIComponent(lesson.code);
   const publicProject = lesson.publicEditorProject ? "&project=" + encodeURIComponent(lesson.publicEditorProject) : "";
   const publicEditor = "https://live.lean-lang.org/" + snippet + publicProject;
-  const isLocalPreview = location.origin === "http://127.0.0.1:8000";
+  const courseEditor = location.origin === "http://127.0.0.1:8000"
+    ? "http://127.0.0.1:8001/"
+    : location.hostname === "lean4cats.michelada.uno" ? "/editor" : null;
   const localProject = lesson.editorProject ? "&project=" + encodeURIComponent(lesson.editorProject) : "";
-  const editor = isLocalPreview ? "http://127.0.0.1:8001/?theme=light" + snippet + localProject : publicEditor;
+  const editor = courseEditor ? courseEditor + "?theme=light" + snippet + localProject : publicEditor;
   byId("external").href = editor;
   const fallback = byId("public-editor");
-  fallback.hidden = !isLocalPreview;
+  fallback.hidden = !courseEditor;
   fallback.href = publicEditor;
   const frame = byId("lean");
   const nextFrame = frame.cloneNode();
