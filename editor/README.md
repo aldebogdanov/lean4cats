@@ -11,7 +11,7 @@ CYPRESS_INSTALL_BINARY=0 npm ci
 npm run build:client
 ```
 
-При запуске сервера для первых шести уроков достаточно проекта Stable из Lean4Web. Его lakefile не объявляет зависимость от Mathlib. Сервер запускает `lake serve` при подключении редактора. Порядок настройки сервера и Bubblewrap описан в [документации Lean4Web](https://github.com/leanprover-community/lean4web/blob/main/doc/Installation.md).
+При запуске сервера для уроков без Mathlib достаточно проекта Stable из Lean4Web. Его lakefile не объявляет зависимость от Mathlib. Сервер запускает `lake serve` при подключении редактора. Порядок настройки сервера и Bubblewrap описан в [документации Lean4Web](https://github.com/leanprover-community/lean4web/blob/main/doc/Installation.md).
 
 ## Локальный редактор с проверкой
 

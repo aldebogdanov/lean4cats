@@ -1,6 +1,6 @@
 export const journey = {
   mission: "Доставить вложенную посылку в Обсерваторию Йонеды и восстановить Атлас ночного маршрута. Каждый урок возвращает очередную страницу, правило или проверку для Атласа.",
-  finale: "CLI принимает посылку, Вера сверяет маршрут и ставит финальную подпись. Атлас снова соединяет станции, а Пончик впервые доказывает финальное свойство без готовой подсказки.",
+  finale: "CLI принимает посылку, Вера сверяет маршрут и ставит финальную подпись. Атлас снова соединяет станции, а Пончик впервые самостоятельно проверяет финальный результат без готовой подсказки.",
   acts: [
     {
       id: "prologue",
@@ -90,7 +90,7 @@ export const journey = {
       place: "Практикум → Обсерватория Йонеды",
       description: "Лемма и Пончик превращают Атлас в программу: коллекции, IO, Lake, Mathlib, контракты, макросы и аудит аксиом.",
       artifact: "Проверенный пакет доставки",
-      milestone: "Посылка доставлена, Атлас подписан, а Пончик показывает собственное финальное доказательство.",
+      milestone: "Посылка доставлена, Атлас подписан, а Пончик показывает собственную финальную проверку.",
     },
   ],
 };
@@ -382,7 +382,7 @@ export const diagrams = {
   exponentials: "(X × A → B)  ≅  (X → A → B)",
   bifunctors: "(A, B) ──f × g──▶ (C, D)",
   kleisli: "A ──f──▶ Option B ──bind g──▶ Option C",
-  logic: "P ∧ Q  ↔  доказательство P + доказательство Q",
+  logic: "P ∧ Q  ↔  (доказательство P, доказательство Q)",
   dependent: "Fin n = { k : Nat // k < n }",
   declarative: "eligible wanted actual = true  ↔  wanted = actual",
   limits: "A ──f──▶ C ◀──g── B\n ╲        ╱\n  ╲ pullback ╱",
@@ -393,11 +393,11 @@ export const diagrams = {
   "yoneda-embedding": "B ↦ Hom(−, B)\nB → C  ↦  postcompose",
   hom: "X' ──inbound──▶ X ──f──▶ Y ──outbound──▶ Y'",
   adjunction: "Hom(L X, Y)  ≅  Hom(X, R Y)",
-  monad: "M A ──bind──▶ (A → M B) ──bind──▶ M C",
+  monad: "M A ──bind f──▶ M B ──bind g──▶ M C\nf : A → M B   g : B → M C",
   comonad: "E × A ──duplicate──▶ E × (E × A)\n   └──extract──▶ A",
   "f-algebras": "F A ──algebra──▶ A\nTree ──fold──▶ A",
-  ends: "H(X, X) ──dinatural──▶ согласованное семейство",
-  kan: "F ──Lan_K F∘K──▶ Lan_K F ──unique──▶ G∘K",
+  ends: "E ──π_X──▶ H(X, X)\nуниверсальное динатуральное семейство",
+  kan: "F ∘ K ──unit──▶ (Lan_K F) ∘ K\nF → G ∘ K  ⇒  Lan_K F → G (unique)",
   topoi: "P : X → Bool\nfiber P = { x : X // classify P x = true }",
   lawvere: "n → 1  =  n-арная операция\nуравнения категории = законы модели",
   profunctors: "A' ──before──▶ A ──source──▶ Option B ──after──▶ B'",
