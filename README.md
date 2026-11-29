@@ -8,7 +8,7 @@
 python3 -m http.server 8000 --bind 127.0.0.1
 ```
 
-Откройте http://127.0.0.1:8000/. На этом адресе проверку выполняет локальный Lean4Web. Его запуск описан в [инструкции редактора](editor/README.md). На остальных адресах, включая опубликованный сайт, встроенный редактор открывается на https://live.lean-lang.org/; урок Mathlib выбирает публичный проект `mathlib-v4.28.0`.
+Откройте http://127.0.0.1:8000/. На этом адресе проверку выполняет локальный Lean4Web. Его запуск описан в [инструкции редактора](editor/README.md). На опубликованном сайте редактор с темой Irij работает по пути `/editor` на том же домене. На других адресах курс использует публичный Lean Web. Там урок Mathlib выбирает проект `mathlib-v4.28.0`.
 
 ## Как устроена проверка
 
@@ -16,7 +16,7 @@ python3 -m http.server 8000 --bind 127.0.0.1
 
 Lean4Game служит примером организации упражнений по уровням. Текущий интерфейс уроков принадлежит lean4cats, а Lean запускается на стороне Lean Web.
 
-Для размещения сайта раздавайте index.html, style.css, course.js, файлы .mjs, assets и projects из одной директории. Пользовательский Lean исполняет публичный Lean Web, поэтому собственная копия редактора на сервере не требуется.
+Для размещения сайта раздавайте index.html, style.css, course.js, файлы .mjs, assets и projects из одной директории. На `reposado` запросы к редактору обрабатывает локальный Lean4Web. Настройка описана в [инструкции редактора](editor/README.md#редактор-на-reposado).
 
 - [Lean4Web](https://github.com/leanprover-community/lean4web)
 - [Category Theory for Programmers](https://bartoszmilewski.com/2014/10/28/category-theory-for-programmers-the-preface/)
