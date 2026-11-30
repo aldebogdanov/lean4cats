@@ -28,7 +28,14 @@
 <section><h3>Разбираем Lean</h3><div id="explanation"></div></section>
 <h3>Задание</h3><p id="exercise"></p>
 <details><summary>Подсказка</summary><p id="hint"></p></details>
-<details><summary>Решение</summary><pre id="solution"></pre><p id="solution-explanation"></p></details>
+<details>
+  <summary>Решение</summary>
+  <pre id="solution"></pre>
+  <p id="solution-explanation"></p>
+  <button id="copy-solution" type="button">Скопировать полный код</button>
+  <span id="copy-status" role="status"></span>
+  <textarea id="solution-code" aria-label="Полный код решения" readonly hidden></textarea>
+</details>
 <p class="source"><a id="reading">Глава Милевского</a></p>
 <p class="source" hidden><a id="project-files">Открыть файлы практикума</a></p>
 <div class="lesson-actions"><button id="complete-lesson" type="button">Отметить урок пройденным</button><a id="next-lesson">Следующий урок</a></div>
@@ -37,7 +44,7 @@
 <section class="editor" aria-labelledby="editor-title">
 <div class="toolbar"><h2 id="editor-title">Редактор Lean</h2><a id="external" target="_blank" rel="noopener">Открыть отдельно</a><a id="public-editor" target="_blank" rel="noopener" hidden>Публичный Lean Web</a></div>
 <iframe id="lean" title="Редактор Lean и окно целей" referrerpolicy="no-referrer"></iframe>
-<p class="editor-help">Lean проверяет код, пока ты печатаешь. Поставь курсор на <code>#eval</code>, чтобы увидеть результат, или на строку доказательства, чтобы увидеть цель. Перед переходом к следующему уроку скопируй код, если хочешь его сохранить.</p>
+<p class="editor-help">Поставь курсор на <code>#eval</code>, чтобы увидеть результат, или на строку доказательства, чтобы увидеть цель. Пока в заготовке есть <code>sorry</code>, проверки готового ответа могут подсвечиваться как ошибки. Перед переходом к другому уроку скопируй свой код, если хочешь его сохранить.</p>
 </section>
 </div>
 <details class="course-map">

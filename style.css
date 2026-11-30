@@ -98,6 +98,13 @@ summary { cursor: pointer; font-weight: 600; }
 .toolbar a { font-size: .875rem; }
 iframe { display: block; width: 100%; height: 34rem; border: 0; border-block: 1px solid var(--line); }
 .editor-help { margin: .85rem 1rem; color: var(--muted); font-size: .875rem; }
+#copy-status { margin-inline-start: .4rem; font-size: .875rem; color: var(--muted); }
+#solution-code { width: 100%; min-height: 12rem; margin-top: .6rem; font-family: var(--mono); }
+
+@media (min-width: 851px) and (min-height: 650px) {
+  .editor { position: sticky; top: .75rem; }
+  iframe { height: min(34rem, calc(100dvh - 10rem)); }
+}
 
 @media (max-width: 850px) {
   .workspace { grid-template-columns: 1fr; }

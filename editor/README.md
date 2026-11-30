@@ -1,6 +1,6 @@
 # Lean4Web для lean4cats
 
-Патч оформляет светлую тему Monaco в палитре Irij и задаёт Inter для интерфейса и JetBrains Mono для ввода кода. Он подготовлен для Lean4Web на коммите `6e10386825b47d493befa6bce6bc16bf0af9aad2`.
+Патч оформляет светлую тему Monaco в палитре Irij, задаёт Inter для интерфейса и JetBrains Mono для кода и добавляет повторное подключение языкового сервера. Он подготовлен для Lean4Web на коммите `6e10386825b47d493befa6bce6bc16bf0af9aad2`.
 
 ```sh
 git clone https://github.com/leanprover-community/lean4web.git
@@ -27,6 +27,8 @@ PORT=8001 LEAN4CATS_LOCAL_PREVIEW=1 PROJECTS_BASE_PATH=LocalProjects NODE_ENV=de
 ```
 
 Режим предпросмотра принимает соединения только на loopback, а браузерный WebSocket — с origin самого редактора. Для внешнего развёртывания используйте режим с Bubblewrap из документации Lean4Web.
+
+После закрытия WebSocket редактор сохраняет документ в Monaco. Клиент запускает новый сеанс Lean при возвращении к вкладке, восстановлении сети или взаимодействии с редактором. На панели редактора появляется кнопка «Переподключить Lean». Для этой возможности нужно пересобрать клиент с обновлённым `irij-theme.patch`.
 
 ## Редактор на reposado
 

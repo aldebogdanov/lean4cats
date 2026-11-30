@@ -1,29 +1,46 @@
 diff --git a/client/src/App.tsx b/client/src/App.tsx
-index eb61507..74255a2 100644
 --- a/client/src/App.tsx
 +++ b/client/src/App.tsx
-@@ -66,12 +66,6 @@ export function App() {
- 
+@@ -2,7 +2,7 @@
+ import './css/Editor.css'
+ import './css/Collab.css'
+
+-import { faCode } from '@fortawesome/free-solid-svg-icons'
++import { faCode, faRotateRight } from '@fortawesome/free-solid-svg-icons'
+ import { FontAwesomeIcon } from '@fortawesome/react-fontawesome'
+ import { useAtom } from 'jotai/react'
+ import { LeanMonaco, LeanMonacoEditor, LeanMonacoOptions } from 'lean4monaco'
+@@ -47,6 +47,8 @@
+   const [dragging, setDragging] = useState<boolean | null>(false)
+   const [editor, setEditor] = useState<monaco.editor.IStandaloneCodeEditor>()
+   const [leanMonaco, setLeanMonaco] = useState<LeanMonaco>()
++  const [showReconnect, setShowReconnect] = useState(false)
++  const reconnectRef = useRef<() => void>(() => {})
+   const [settings] = useAtom(settingsAtom)
+   const [mobile] = useAtom(mobileAtom)
+   const [, setScreenWidth] = useAtom(screenWidthAtom)
+@@ -65,12 +67,6 @@
+   const [leaveCollabOpen, setLeaveCollabOpen] = useState(false)
+
    const model = editor?.getModel()
- 
+-
 -  // Lean4monaco options
 -  const [options, setOptions] = useState<LeanMonacoOptions>({
 -    // placeholder, updated below
 -    websocket: { url: '' },
 -  })
--
+
    // Because of Monaco's missing mobile support we add a codeMirror editor
    // which can be enabled to do editing.
-   // TODO: It would be nice to integrate Lean into CodeMirror better.
-@@ -203,19 +197,17 @@ export function App() {
+@@ -203,19 +199,17 @@
      }
    }, [ydoc, provider, editor])
- 
+
 -  // Update LeanMonaco options when preferences are loaded or change
 +  // Initialize Monaco and Infoview with the current project and settings.
    useEffect(() => {
      if (!project) return
- 
+
 -    console.log('[Lean4web] Update lean4monaco options')
 -
 -    var socketUrl =
@@ -38,7 +55,7 @@ index eb61507..74255a2 100644
        websocket: { url: socketUrl },
        // Restrict monaco's extend (e.g. context menu) to the editor itself
        htmlElement: editorRef.current ?? undefined,
-@@ -224,7 +216,31 @@ export function App() {
+@@ -224,7 +218,31 @@
           * for the desired setting, select "Copy Setting as JSON" from the "More Actions"
           * menu next to the selected setting, and paste the copied string here.
           */
@@ -70,7 +87,7 @@ index eb61507..74255a2 100644
          'editor.tabSize': 2,
          'editor.rulers': settings.ruler ? [settings.ruler] : [],
          'editor.lightbulb.enabled': 'on',
-@@ -242,12 +258,6 @@ export function App() {
+@@ -242,25 +260,67 @@
          'lean4.input.leader': settings.abbreviationCharacter,
        },
      }
@@ -81,26 +98,106 @@ index eb61507..74255a2 100644
 -  useEffect(() => {
 -    if (!project) return
      console.debug('[Lean4web] Restarting editor')
-     var _leanMonaco = new LeanMonaco()
-     var leanMonacoEditor = new LeanMonacoEditor()
-@@ -352,7 +362,7 @@ export function App() {
+-    var _leanMonaco = new LeanMonaco()
+-    var leanMonacoEditor = new LeanMonacoEditor()
++    let disposed = false
++    let disconnected = false
++    let reconnecting = false
++    setShowReconnect(false)
++    const _leanMonaco = new LeanMonaco()
++    const subscriptions: { dispose(): void }[] = []
++    const leanMonacoEditor = new LeanMonacoEditor()
++
++    const reconnect = async () => {
++      if (disposed || !disconnected || reconnecting || document.hidden || !navigator.onLine) return
++      const clients = _leanMonaco.clientProvider?.getClients()
++      if (!clients?.length) return
++
++      reconnecting = true
++      setShowReconnect(false)
++      try {
++        await Promise.all(clients.map(client => client.restart()))
++      } catch (error) {
++        console.warn('[Lean4web] Reconnecting to Lean failed', error)
++      } finally {
++        reconnecting = false
++        if (!disposed && disconnected) setShowReconnect(true)
++      }
++    }
++    reconnectRef.current = reconnect
++    // Release idle server slots. Reconnect when the reader returns or edits the file.
++    window.addEventListener('focus', reconnect)
++    window.addEventListener('online', reconnect)
++    document.addEventListener('visibilitychange', reconnect)
++    document.addEventListener('pointerdown', reconnect)
++    document.addEventListener('keydown', reconnect)
+
+     _leanMonaco.setInfoviewElement(infoviewRef.current!)
+     ;(async () => {
+       await _leanMonaco.start(options)
++      if (disposed) return
++      const provider = _leanMonaco.clientProvider
++      if (provider) {
++        subscriptions.push(
++          provider.clientAdded((client: ReturnType<typeof provider.getClients>[number]) => {
++            subscriptions.push(client.restarted(() => {
++              if (disposed || !client.isRunning()) return
++              disconnected = false
++              setShowReconnect(false)
++            }))
++          }),
++          provider.clientStopped(() => {
++            if (disposed) return
++            disconnected = true
++            setShowReconnect(true)
++          }),
++        )
++      }
+       await leanMonacoEditor.start(
+         editorRef.current!,
+         path.join(project.folder, `${project.folder}.lean`),
+         code ?? '',
+       )
+
++      if (disposed) return
+       setEditor(leanMonacoEditor.editor)
+       setLeanMonaco(_leanMonaco)
+
+@@ -347,12 +407,19 @@
+       })
+     })()
+     return () => {
++      disposed = true
++      window.removeEventListener('focus', reconnect)
++      window.removeEventListener('online', reconnect)
++      document.removeEventListener('visibilitychange', reconnect)
++      document.removeEventListener('pointerdown', reconnect)
++      document.removeEventListener('keydown', reconnect)
++      for (const subscription of subscriptions) subscription.dispose()
+       leanMonacoEditor.dispose()
+       _leanMonaco.dispose()
      }
      // a change to `code` must not restart the editor
      // eslint-disable-next-line react-hooks/exhaustive-deps
 -  }, [infoviewRef, editorRef, options, project, settings])
 +  }, [infoviewRef, editorRef, project, settings])
- 
+
    /** Set editor content to the code loaded from the URL */
    useEffect(() => {
-@@ -507,7 +517,7 @@ export function App() {
+@@ -507,9 +574,12 @@
    }, [usersInCollab, provider])
- 
+
    return (
 -    <div className="app monaco-editor">
 +    <div className="app monaco-editor" data-course-editor={window.self !== window.top ? true : undefined}>
        <nav>
          <LeanLogo />
++        {showReconnect && (
++          <NavButton icon={faRotateRight} text="Переподключить Lean" onClick={() => reconnectRef.current()} />
++        )}
          {isCollaborating && (
+           <NavButton
+             iconElement={<RotatingGlobe />}
 diff --git a/client/src/css/App.css b/client/src/css/App.css
 index 54adfe4..f1cc1e2 100644
 --- a/client/src/css/App.css
