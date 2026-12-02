@@ -9,7 +9,7 @@
 <body>
 <header><strong>lean4cats</strong><span>Практикум по Lean 4</span><span id="course-progress">0 / 69</span></header>
 <main>
-<section class="intro"><div><h1>Lean 4 с нуля <em>на котиках</em></h1><p>Напиши первую функцию, посмотри, что вычислит Lean, а затем докажи, почему ответ верен. По дороге ты познакомишься и с теорией категорий.</p><p class="mission">Начни с «Функций». Код уже в редакторе. Если застрянешь, под заданием есть подсказка и решение.</p><a id="continue-lesson" hidden>Продолжить путешествие</a></div><img class="cat-logo" src="assets/lemma-ponchik.png" width="480" height="320" alt="Тёмная Лемма и светлый Пончик с рыжими полосами"></section>
+<section class="intro"><div><h1>Lean 4 с нуля <em>на котиках</em></h1><p>Напиши первую функцию, посмотри, что вычислит Lean, а затем докажи, почему ответ верен. По дороге ты познакомишься и с теорией категорий.</p><p class="mission">Начни с «Функций». Скачай заготовку и открой её в своём редакторе Lean. Если застрянешь, под заданием есть подсказка и решение.</p><a id="continue-lesson" hidden>Продолжить путешествие</a></div><img class="cat-logo" src="assets/lemma-ponchik.png" width="480" height="320" alt="Тёмная Лемма и светлый Пончик с рыжими полосами"></section>
 <nav id="chapters" aria-label="Разделы курса"></nav>
 <p id="chapter-description"></p>
 <section class="journey" aria-labelledby="journey-title">
@@ -42,9 +42,16 @@
 <section id="epilogue" hidden><h3>Первый поезд</h3><p id="epilogue-text"></p><a href="#functions">Вернуться к первому уроку</a></section>
 </article>
 <section class="editor" aria-labelledby="editor-title">
-<div class="toolbar"><h2 id="editor-title">Редактор Lean</h2><a id="external" target="_blank" rel="noopener">Открыть отдельно</a><a id="public-editor" target="_blank" rel="noopener" hidden>Публичный Lean Web</a></div>
-<iframe id="lean" title="Редактор Lean и окно целей" referrerpolicy="no-referrer"></iframe>
-<p class="editor-help">Поставь курсор на <code>#eval</code>, чтобы увидеть результат, или на строку доказательства, чтобы увидеть цель. Пока в заготовке есть <code>sorry</code>, проверки готового ответа могут подсвечиваться как ошибки. Перед переходом к другому уроку скопируй свой код, если хочешь его сохранить.</p>
+<div class="toolbar"><h2 id="editor-title">Заготовка Lean</h2><a id="download-starter" download>Скачать .lean</a></div>
+<div id="editor-preview">
+<pre id="starter-code" class="diagram"></pre>
+<div class="lesson-actions"><button type="button" id="copy-starter">Скопировать заготовку</button><button type="button" id="start-editor" hidden>Запустить Lean4Web</button></div>
+<p id="starter-status" role="status"></p>
+<textarea id="starter-copy" aria-label="Заготовка Lean" readonly hidden></textarea>
+</div>
+<div id="editor-host"></div>
+<p class="editor-help">Сохрани файл <code id="starter-path"></code> и открой его в редакторе Lean. Поставь курсор на <code>#eval</code>, чтобы увидеть результат, или на строку доказательства, чтобы увидеть цель. Пока стоит <code>sorry</code>, проверки готового ответа могут подсвечиваться как ошибки.</p>
+<p class="editor-help"><a href="README.md">Инструкция по запуску</a></p>
 </section>
 </div>
 <details class="course-map">

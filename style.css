@@ -1,5 +1,3 @@
-@import url("https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap");
-
 :root {
   color-scheme: light;
   --ink: #2d3748;
@@ -96,10 +94,12 @@ summary { cursor: pointer; font-weight: 600; }
 .toolbar { border-top: 3px solid var(--orange); display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: .5rem; padding: .8rem 1rem; background: var(--code); }
 .toolbar h2 { font: 600 1rem var(--mono); margin: 0; }
 .toolbar a { font-size: .875rem; }
+#editor-preview { padding: 0 1rem; }
+#starter-status { margin: .4rem 0 0; }
 iframe { display: block; width: 100%; height: 34rem; border: 0; border-block: 1px solid var(--line); }
 .editor-help { margin: .85rem 1rem; color: var(--muted); font-size: .875rem; }
 #copy-status { margin-inline-start: .4rem; font-size: .875rem; color: var(--muted); }
-#solution-code { width: 100%; min-height: 12rem; margin-top: .6rem; font-family: var(--mono); }
+#solution-code, #starter-copy { width: 100%; min-height: 12rem; margin-top: .6rem; font-family: var(--mono); }
 
 @media (min-width: 851px) and (min-height: 650px) {
   .editor { position: sticky; top: .75rem; }
