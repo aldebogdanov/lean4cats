@@ -29,7 +29,7 @@ PORT=8001 LEAN4CATS_LOCAL_PREVIEW=1 PROJECTS_BASE_PATH=LocalProjects NODE_ENV=de
 ```sh
 mkdir -p LocalProjects/CatsMathlib
 cp "$course_dir"/projects/mathlib/{lakefile.toml,lake-manifest.json,lean-toolchain,leanweb-config.json,CatsMathlib.lean} LocalProjects/CatsMathlib/
-(cd LocalProjects/CatsMathlib && lake update && lake exe cache get Mathlib.CategoryTheory.Functor.Basic)
+(cd LocalProjects/CatsMathlib && MATHLIB_NO_CACHE_ON_UPDATE=1 lake update && lake exe cache get Mathlib.CategoryTheory.Functor.Basic)
 ```
 
 Если сервер уже запущен, перезапусти его после добавления проекта. Для редактора используй адрес `127.0.0.1:8001`. Патч локального запуска привязывает сервер к loopback и принимает WebSocket только с самого редактора.
